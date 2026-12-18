@@ -657,8 +657,8 @@ dependencies = [
 
 [[package]]
 name = "godot"
-version = "0.5.5"
-source = "git+https://github.com/godot-rust/gdext?branch=master#f15913efff055721d900bee731ebdd4da09fe4a4"
+version = "0.5.6"
+source = "git+https://github.com/godot-rust/gdext?branch=master#a800399f6ae5017544a17bbb67e37c71168f404c"
 dependencies = [
  "godot-core",
  "godot-macros",
@@ -666,21 +666,21 @@ dependencies = [
 
 [[package]]
 name = "godot-bindings"
-version = "0.5.5"
-source = "git+https://github.com/godot-rust/gdext?branch=master#f15913efff055721d900bee731ebdd4da09fe4a4"
+version = "0.5.6"
+source = "git+https://github.com/godot-rust/gdext?branch=master#a800399f6ae5017544a17bbb67e37c71168f404c"
 dependencies = [
  "gdextension-api",
 ]
 
 [[package]]
 name = "godot-cell"
-version = "0.5.5"
-source = "git+https://github.com/godot-rust/gdext?branch=master#f15913efff055721d900bee731ebdd4da09fe4a4"
+version = "0.5.6"
+source = "git+https://github.com/godot-rust/gdext?branch=master#a800399f6ae5017544a17bbb67e37c71168f404c"
 
 [[package]]
 name = "godot-codegen"
-version = "0.5.5"
-source = "git+https://github.com/godot-rust/gdext?branch=master#f15913efff055721d900bee731ebdd4da09fe4a4"
+version = "0.5.6"
+source = "git+https://github.com/godot-rust/gdext?branch=master#a800399f6ae5017544a17bbb67e37c71168f404c"
 dependencies = [
  "godot-bindings",
  "heck 0.5.0",
@@ -691,8 +691,8 @@ dependencies = [
 
 [[package]]
 name = "godot-core"
-version = "0.5.5"
-source = "git+https://github.com/godot-rust/gdext?branch=master#f15913efff055721d900bee731ebdd4da09fe4a4"
+version = "0.5.6"
+source = "git+https://github.com/godot-rust/gdext?branch=master#a800399f6ae5017544a17bbb67e37c71168f404c"
 dependencies = [
  "glam",
  "godot-bindings",
@@ -703,8 +703,8 @@ dependencies = [
 
 [[package]]
 name = "godot-ffi"
-version = "0.5.5"
-source = "git+https://github.com/godot-rust/gdext?branch=master#f15913efff055721d900bee731ebdd4da09fe4a4"
+version = "0.5.6"
+source = "git+https://github.com/godot-rust/gdext?branch=master#a800399f6ae5017544a17bbb67e37c71168f404c"
 dependencies = [
  "godot-bindings",
  "godot-codegen",
@@ -713,8 +713,8 @@ dependencies = [
 
 [[package]]
 name = "godot-macros"
-version = "0.5.5"
-source = "git+https://github.com/godot-rust/gdext?branch=master#f15913efff055721d900bee731ebdd4da09fe4a4"
+version = "0.5.6"
+source = "git+https://github.com/godot-rust/gdext?branch=master#a800399f6ae5017544a17bbb67e37c71168f404c"
 dependencies = [
  "godot-bindings",
  "proc-macro2",

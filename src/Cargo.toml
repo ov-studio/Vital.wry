@@ -8,7 +8,7 @@ crate-type = ["cdylib"]  # Compile this crate to a dynamic C library.
 path = "scripts/lib.rs"
 
 [dependencies]
-godot = { git = "https://github.com/godot-rust/gdext", branch = "master", features = ["api-4-2"] }
+godot = { git = "https://github.com/godot-rust/gdext", branch = "master", features = ["api-4-7"] }
 raw-window-handle = "0.6.2"
 wry = { version = "0.56.0", features = ["devtools"] }
 http = "1.1.0"

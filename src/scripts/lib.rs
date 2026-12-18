@@ -224,7 +224,7 @@ impl WebView {
             .map(|w| w.get_size())
             .unwrap_or_else(|| {
                 self.base().get_tree()
-                    .get_root().expect("Could not get viewport").get_size()
+                    .get_root().get_size()
             });
         let window_position = DisplayServer::singleton().window_get_position_ex().window_id(self.window_id).done();
         let content_scale_factor = self.base().get_window()
@@ -576,7 +576,7 @@ impl WebView {
         }
 
         wry_debug!("create_webview(): webview exists, wiring resize/visibility signals");
-        let mut viewport = self.base().get_tree().get_root().expect("Could not get viewport");
+        let mut viewport = self.base().get_tree().get_root();
         viewport.connect("size_changed", &Callable::from_object_method(&*self.base(), "resize"));
 
         self.base().clone().connect("resized", &Callable::from_object_method(&*self.base(), "resize"));
@@ -628,7 +628,7 @@ impl WebView {
                     .map(|w| w.get_size())
                     .unwrap_or_else(|| {
                         self.base().get_tree()
-                            .get_root().expect("Could not get viewport").get_size()
+                            .get_root().get_size()
                     });
                 // Prefer the real client area so the webview always fills the window exactly.
                 let window_size = native_client_size(self.window_id).unwrap_or(godot_size);
@@ -867,15 +867,14 @@ impl WebView {
     fn get_sibling_webviews(&self) -> Vec<Gd<WebView>> {
         let mut siblings: Vec<Gd<WebView>> = Vec::new();
         if let Some(tree) = self.base().get_tree_or_null() {
-            if let Some(root) = tree.get_root() {
-                let all_webviews = root.find_children_ex("*").type_("WebView").owned(false).done();
-                for i in 0..all_webviews.len() {
-                    let node = all_webviews.get(i);
-                    if let Some(node) = node {
-                        if let Ok(wv) = node.try_cast::<WebView>() {
-                            if wv.instance_id() != self.base().instance_id() {
-                                siblings.push(wv);
-                            }
+            let root = tree.get_root();
+            let all_webviews = root.find_children_ex("*").type_("WebView").owned(false).done();
+            for i in 0..all_webviews.len() {
+                let node = all_webviews.get(i);
+                if let Some(node) = node {
+                    if let Ok(wv) = node.try_cast::<WebView>() {
+                        if wv.instance_id() != self.base().instance_id() {
+                            siblings.push(wv);
                         }
                     }
                 }
